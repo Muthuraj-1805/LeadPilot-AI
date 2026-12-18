@@ -1,5 +1,9 @@
 from typing import Literal
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, StringConstraints
+from typing import Annotated
+
+Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=180)]
+Message = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=6000)]
 class Qualification(BaseModel):
     model_config = ConfigDict(extra="forbid")
     need: str | None = None
@@ -17,7 +21,26 @@ class Contact(BaseModel):
     phone: str | None = None
     handle: str | None = None
 class Event(BaseModel):
-    event_id: str = Field(min_length=1,max_length=180)
+    event_id: Text
     source: Literal["instagram","website"]
     contact: Contact
-    message: str = Field(min_length=1,max_length=6000)
+    message: Message
+
+
+class WebsiteWebhook(Contact):
+    submission_id: Text
+    message: Message
+
+
+class InstagramSender(Contact):
+    username: str | None = None
+
+
+class InstagramMessage(BaseModel):
+    text: Message
+
+
+class InstagramWebhook(BaseModel):
+    event_id: Text
+    sender: InstagramSender = Field(default_factory=InstagramSender)
+    message: Message | InstagramMessage

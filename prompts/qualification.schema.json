@@ -10,7 +10,6 @@
           "type": "null"
         }
       ],
-      "default": null,
       "title": "Need"
     },
     "budget": {
@@ -22,7 +21,6 @@
           "type": "null"
         }
       ],
-      "default": null,
       "title": "Budget"
     },
     "timeline": {
@@ -34,7 +32,6 @@
           "type": "null"
         }
       ],
-      "default": null,
       "title": "Timeline"
     },
     "decision_maker": {
@@ -46,7 +43,6 @@
           "type": "null"
         }
       ],
-      "default": null,
       "title": "Decision Maker"
     },
     "company": {
@@ -58,7 +54,6 @@
           "type": "null"
         }
       ],
-      "default": null,
       "title": "Company"
     },
     "location": {
@@ -70,11 +65,9 @@
           "type": "null"
         }
       ],
-      "default": null,
       "title": "Location"
     },
     "intent": {
-      "default": "unknown",
       "enum": [
         "business",
         "browsing",
@@ -85,12 +78,10 @@
       "type": "string"
     },
     "language": {
-      "default": "en",
       "title": "Language",
       "type": "string"
     },
     "confidence": {
-      "default": 0.5,
       "maximum": 1,
       "minimum": 0,
       "title": "Confidence",
@@ -98,5 +89,16 @@
     }
   },
   "title": "Qualification",
-  "type": "object"
+  "type": "object",
+  "required": [
+    "need",
+    "budget",
+    "timeline",
+    "decision_maker",
+    "company",
+    "location",
+    "intent",
+    "language",
+    "confidence"
+  ]
 }

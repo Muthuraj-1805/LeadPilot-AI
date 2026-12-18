@@ -1,4 +1,5 @@
-import os,tempfile, unittest
+import io, json, os, tempfile, unittest
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 from leadpilot.workflow import CRM, normalize, score
@@ -47,8 +48,52 @@ class WorkflowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             with self.crm.db() as c:self.crm.transition(c,r['id'],'New')
     def test_limit(self):
-        for i in range(6):r=self.crm.ingest(self.event(HOT+f' Additional detail {i}',event=str(i)))
-        self.assertEqual(r['messages'],3);self.assertEqual(r['route'],'human_review')
+        for i, message in enumerate(('Need a website.', 'Budget 25000, next month.', HOT, 'Need cloud help.')):
+            r = self.crm.ingest(self.event(message, event=str(i)))
+        self.assertEqual(r['messages'], 3)
+        self.assertEqual(r['route'], 'human_review')
+
+    def test_repeated_invites_and_concurrent_replay(self):
+        event = self.event()
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(self.crm.ingest, [event] * 8))
+        self.assertEqual(sum(not r['duplicate_event'] for r in results), 1)
+        lead = self.crm.ingest(self.event(HOT + ' More details.', event='new'))
+        self.assertEqual(len(lead['outbox']), 1)
+
+    def test_conflict_does_not_modify_matched_records(self):
+        a = self.crm.ingest(self.event())
+        b = self.crm.ingest(normalize('instagram', {'event_id':'b','sender':{'username':'b_demo'},
+                                                  'message':'Need a website'}))
+        clash = normalize('website', {'submission_id':'c','email':'a@example.test',
+                                     'handle':'b_demo','message':HOT})
+        c = self.crm.ingest(clash)
+        self.assertNotIn(c['id'], (a['id'], b['id']))
+        self.assertEqual(c['route'], 'human_review')
+        self.assertEqual(c['messages'], 0)
+        self.assertEqual(self.crm.get(a['id'])['contact'], a['contact'])
+        self.assertEqual(self.crm.get(b['id'])['contact'], b['contact'])
+
+    def test_handover_stops_future_automation(self):
+        first = self.crm.ingest(self.event('I need to talk to an agent'))
+        self.crm.handover(first['id'], 'Reviewer')
+        result = self.crm.ingest(self.event(HOT, event='new'))
+        self.assertEqual((result['owner'], result['messages']), ('Reviewer', 0))
+
+    def test_explicit_contact_and_phone_normalization(self):
+        result = self.crm.ingest(self.event('Need a website. Email: demo@example.test; phone: +91 99999 12345',
+                                            email=None))
+        self.assertEqual(result['contact']['phone'], '9999912345')
+        self.assertEqual(result['contact']['email'], 'demo@example.test')
+        self.assertNotIn('demo@example.test', str(result['activity']))
+        self.assertNotIn('99999', str(result['activity']))
+
+    def test_optout_cancels_queued_invitation(self):
+        with patch.object(self.crm, 'deliver'):
+            self.crm.ingest(self.event())
+        result = self.crm.ingest(self.event("Please don't email me.", event='new'))
+        self.assertEqual(result['outbox'][0]['state'], 'cancelled')
+
     def test_review(self):
         r=self.crm.ingest(self.event('human please'));r=self.crm.handover(r['id'],'Priya Demo',True);self.assertEqual(r['status'],'Closed')
     def test_expire(self):
@@ -64,13 +109,51 @@ class WorkflowTests(unittest.TestCase):
             self.assertEqual(c.get('/').status_code,200)
             self.assertEqual(c.post('/api/webhook/website',json={'submission_id':'a','message':HOT,'email':'api@example.test'}).json()['score'],'Hot')
             self.assertEqual(c.post('/api/webhook/website',json={}).status_code,422)
+            response = c.post('/api/webhook/instagram', json={'event_id':'bad','sender':[],'message':'Hi'})
+            self.assertEqual(response.status_code,422)
+            self.assertNotIn('input', response.text)
             self.assertEqual(len(c.get('/api/leads').json()),1)
 class ExtractionTests(unittest.TestCase):
-    def test_repair(self):
+    def test_gemini_schema_repair_and_usage(self):
         from leadpilot.extract import extract
-        import io,json
-        bad=io.BytesIO(json.dumps({'choices':[{'message':{'content':'not JSON'}}]}).encode())
-        good=io.BytesIO(json.dumps({'choices':[{'message':{'content':json.dumps({'need':'website','confidence':0.9})}}]}).encode())
-        with patch.dict(os.environ,{'OPENAI_API_KEY':'dummy'}),patch('urllib.request.urlopen',side_effect=[bad,good]),patch('time.sleep'):
-            result,meta=extract('Need website','v2','live');self.assertEqual(result.need,'website');self.assertEqual(meta['attempts'],2)
-if __name__=='__main__':unittest.main()
+        qualification = Qualification(need='website', confidence=.9).model_dump_json()
+        responses = [io.BytesIO(json.dumps({
+            'candidates':[{'finishReason':'STOP','content':{'parts':[{'text':content}]}}],
+            'usageMetadata':{'promptTokenCount':100,'cachedContentTokenCount':20,
+                             'candidatesTokenCount':40,'thoughtsTokenCount':5},
+        }).encode()) for content in ['not JSON', qualification]]
+        env = {'LLM_PROVIDER':'gemini','GEMINI_API_KEY':'dummy','LLM_TIER':'paid',
+               'LLM_MODEL':'','INPUT_USD_PER_MILLION':'','CACHED_INPUT_USD_PER_MILLION':'',
+               'OUTPUT_USD_PER_MILLION':''}
+        with patch.dict(os.environ, env), patch('urllib.request.urlopen', side_effect=responses) as request, patch('time.sleep'):
+            result, meta = extract('Need website', 'v2', 'live')
+        self.assertEqual(result.need, 'website')
+        self.assertEqual(meta['attempts'], 2)
+        self.assertEqual(meta['usage'], {'input_tokens':200, 'cached_tokens':40, 'output_tokens':90})
+        self.assertAlmostEqual(meta['cost_usd'], (160*.3+40*.03+90*2.5)/1e6)
+        req = request.call_args.args[0]
+        self.assertNotIn('dummy', req.full_url)
+        self.assertIn('explicit nulls', json.loads(req.data)['systemInstruction']['parts'][0]['text'])
+
+    def test_groq_strict_and_timeout_retry(self):
+        from leadpilot.extract import extract
+        text = Qualification(need='website', confidence=.9).model_dump_json()
+        response = io.BytesIO(json.dumps({
+            'choices':[{'finish_reason':'stop','message':{'content':text}}],
+            'usage':{'prompt_tokens':100,'completion_tokens':40},
+        }).encode())
+        with patch.dict(os.environ, {'LLM_PROVIDER':'groq','GROQ_API_KEY':'dummy'}), \
+                patch('urllib.request.urlopen', side_effect=[TimeoutError(), response]) as request, patch('time.sleep'):
+            result, meta = extract('Need website', 'v1', 'live')
+        self.assertEqual(result.need, 'website')
+        self.assertEqual(meta['attempts'], 2)
+        self.assertIsNone(meta['cost_usd'])
+        req = request.call_args.args[0]
+        self.assertEqual(req.full_url, 'https://api.groq.com/openai/v1/chat/completions')
+        fmt = json.loads(req.data)['response_format']['json_schema']
+        self.assertTrue(fmt['strict'])
+        self.assertEqual(set(fmt['schema']['required']), set(Qualification.model_fields))
+
+
+if __name__ == '__main__':
+    unittest.main()

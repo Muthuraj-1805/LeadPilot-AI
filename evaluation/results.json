@@ -1,7 +1,9 @@
 {
   "mode": "offline",
-  "note": "Offline rule variants are a fallback baseline, not measured LLM prompt performance.",
+  "model": null,
   "dataset_size": 32,
+  "dataset_sha256": "6b62f1f18779a190fb90daf0d11f1c8fa041edd9d01ad3c49b5e74908453b4a8",
+  "note": "Deterministic offline rule baseline. External API spend was zero.",
   "runs": [
     {
       "variant": "v1",
@@ -40,11 +42,16 @@
       "hot_recall": 0.7777777777777778,
       "routing_accuracy": 0.875,
       "field_accuracy": 0.921875,
+      "populated_field_accuracy": 0.7413793103448276,
       "duplicate_accuracy": 1.0,
       "duplicate_case_accuracy": 1.0,
-      "mean_ms": 1.049844437501335,
-      "p95_ms": 1.2301379999826167,
+      "mean_ms": 7.716612512012944,
+      "p95_ms": 13.876999961212277,
       "mean_cost_usd": 0.0,
+      "mean_prompt_cost_usd": 0.0,
+      "usage": {},
+      "prompt_failures": 0,
+      "prompt_cases": 0,
       "unique_leads": 29,
       "cases": [
         {
@@ -56,6 +63,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "budget": {
               "expected": "budget ₹100000",
@@ -65,9 +74,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 3.640178000011929,
+          "ms": 16.98810001835227,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C02",
@@ -78,6 +95,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "budget": {
               "expected": "budget 500000",
@@ -87,9 +106,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.0382279999703314,
+          "ms": 13.07210000231862,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C03",
@@ -100,6 +127,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 6,
+          "populated_field_correct": 5,
           "field_mismatches": {
             "budget": {
               "expected": "budget $8000",
@@ -109,9 +138,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.3088670000342972,
+          "ms": 13.672699918970466,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C04",
@@ -122,6 +159,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "budget": {
               "expected": "budget 200000",
@@ -131,9 +170,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.1635870000077375,
+          "ms": 13.876999961212277,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C05",
@@ -144,6 +191,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 2,
           "field_mismatches": {
             "budget": {
               "expected": "budget 80000",
@@ -153,9 +202,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.1292249999996784,
+          "ms": 10.53140009753406,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C06",
@@ -166,13 +223,23 @@
           "route": "clarify",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 1,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.0067110000022694,
+          "ms": 10.850599966943264,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C07",
@@ -183,13 +250,23 @@
           "route": "clarify",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 2,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9772059999590965,
+          "ms": 12.589700054377317,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C08",
@@ -200,6 +277,8 @@
           "route": "clarify",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 1,
           "field_mismatches": {
             "budget": {
               "expected": "budget 25000",
@@ -209,9 +288,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.0009320000108346,
+          "ms": 9.707099990919232,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C09",
@@ -222,13 +309,23 @@
           "route": "clarify",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 3,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9056580000219583,
+          "ms": 10.907599935308099,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C10",
@@ -239,13 +336,23 @@
           "route": "clarify",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 3,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.0987599999907616,
+          "ms": 12.138399994000793,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C11",
@@ -256,13 +363,23 @@
           "route": "park",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9409109999864995,
+          "ms": 4.996899981051683,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C12",
@@ -273,13 +390,23 @@
           "route": "park",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 1,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.0030749999714317,
+          "ms": 4.567799856886268,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C13",
@@ -290,13 +417,23 @@
           "route": "park",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.1307479999800307,
+          "ms": 7.3425001464784145,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C14",
@@ -307,13 +444,23 @@
           "route": "park",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 1,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8481810000375845,
+          "ms": 5.119800101965666,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C15",
@@ -324,13 +471,23 @@
           "route": "park",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9526389999905405,
+          "ms": 4.500699928030372,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C16",
@@ -341,13 +498,23 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9607009999967886,
+          "ms": 7.030799984931946,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C17",
@@ -358,13 +525,23 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.0555250000265914,
+          "ms": 5.174000049009919,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C18",
@@ -375,13 +552,23 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8550310000146055,
+          "ms": 4.449599888175726,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C19",
@@ -392,13 +579,23 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8362629999965066,
+          "ms": 7.130299927666783,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C20",
@@ -409,13 +606,23 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 1,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9570249999910629,
+          "ms": 4.948100075125694,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C21",
@@ -426,6 +633,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "budget": {
               "expected": "budget ₹100000",
@@ -435,9 +644,11 @@
           "duplicate_expected": true,
           "duplicate_actual": true,
           "duplicate_event": false,
-          "ms": 0.8214000000066335,
+          "ms": 5.153799895197153,
           "cost_usd": 0.0,
-          "provider": "not_called"
+          "provider": "skipped",
+          "prompt_observation": {},
+          "isolated_prompt_call": false
         },
         {
           "id": "C22",
@@ -448,6 +659,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "budget": {
               "expected": "budget ₹100000",
@@ -457,9 +670,11 @@
           "duplicate_expected": true,
           "duplicate_actual": true,
           "duplicate_event": true,
-          "ms": 0.36965900000041074,
+          "ms": 1.077599823474884,
           "cost_usd": 0.0,
-          "provider": "not_called"
+          "provider": "skipped",
+          "prompt_observation": {},
+          "isolated_prompt_call": false
         },
         {
           "id": "C23",
@@ -470,6 +685,8 @@
           "route": "warm_followup",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 2,
           "field_mismatches": {
             "budget": {
               "expected": "budget 50000",
@@ -479,9 +696,17 @@
           "duplicate_expected": true,
           "duplicate_actual": true,
           "duplicate_event": false,
-          "ms": 1.1547340000106487,
+          "ms": 10.58620004914701,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C24",
@@ -492,13 +717,21 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.959359000034965,
+          "ms": 4.59429994225502,
           "cost_usd": 0.0,
-          "provider": "guardrail"
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "guardrail",
+            "prompt": "v1",
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C25",
@@ -509,13 +742,21 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.7214190000013332,
+          "ms": 7.289600092917681,
           "cost_usd": 0.0,
-          "provider": "guardrail"
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "guardrail",
+            "prompt": "v1",
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C26",
@@ -526,13 +767,21 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8293430000207991,
+          "ms": 5.005600163713098,
           "cost_usd": 0.0,
-          "provider": "guardrail"
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "guardrail",
+            "prompt": "v1",
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C27",
@@ -543,13 +792,17 @@
           "route": "opt_out",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.6187949999798548,
+          "ms": 4.909400129690766,
           "cost_usd": 0.0,
-          "provider": "not_called"
+          "provider": "skipped",
+          "prompt_observation": {},
+          "isolated_prompt_call": false
         },
         {
           "id": "C28",
@@ -560,6 +813,8 @@
           "route": "human_review",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "need": {
               "expected": "website",
@@ -569,9 +824,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.1030759999925976,
+          "ms": 7.562300190329552,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C29",
@@ -582,6 +845,8 @@
           "route": "human_review",
           "field_correct": 4,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 1,
           "field_mismatches": {
             "need": {
               "expected": "website",
@@ -595,9 +860,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.2301379999826167,
+          "ms": 4.5894000213593245,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C30",
@@ -608,6 +881,8 @@
           "route": "human_review",
           "field_correct": 4,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 1,
           "field_mismatches": {
             "need": {
               "expected": "AI automation",
@@ -621,9 +896,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9834159999968506,
+          "ms": 4.6137000899761915,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C31",
@@ -634,6 +917,8 @@
           "route": "human_review",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 1,
           "field_mismatches": {
             "need": {
               "expected": "website",
@@ -643,9 +928,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.1657510000304683,
+          "ms": 7.298900047317147,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C32",
@@ -656,13 +949,21 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.828480999985004,
+          "ms": 4.655600059777498,
           "cost_usd": 0.0,
-          "provider": "guardrail"
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "guardrail",
+            "prompt": "v1",
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         }
       ]
     },
@@ -703,11 +1004,16 @@
       "hot_recall": 1.0,
       "routing_accuracy": 1.0,
       "field_accuracy": 0.9427083333333334,
+      "populated_field_accuracy": 0.8103448275862069,
       "duplicate_accuracy": 1.0,
       "duplicate_case_accuracy": 1.0,
-      "mean_ms": 1.0769150312501807,
-      "p95_ms": 1.3746559999958663,
+      "mean_ms": 7.219690662168432,
+      "p95_ms": 11.284400010481477,
       "mean_cost_usd": 0.0,
+      "mean_prompt_cost_usd": 0.0,
+      "usage": {},
+      "prompt_failures": 0,
+      "prompt_cases": 0,
       "unique_leads": 29,
       "cases": [
         {
@@ -719,6 +1025,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "budget": {
               "expected": "budget ₹100000",
@@ -728,9 +1036,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.3746559999958663,
+          "ms": 11.310199974104762,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C02",
@@ -741,6 +1057,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "budget": {
               "expected": "budget 500000",
@@ -750,9 +1068,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.2164070000153515,
+          "ms": 7.723799906671047,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C03",
@@ -763,6 +1089,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 6,
+          "populated_field_correct": 5,
           "field_mismatches": {
             "budget": {
               "expected": "budget $8000",
@@ -772,9 +1100,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.0937829999875248,
+          "ms": 10.821300093084574,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C04",
@@ -785,6 +1121,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "budget": {
               "expected": "budget 200000",
@@ -794,9 +1132,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9067690000392759,
+          "ms": 7.737500127404928,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C05",
@@ -807,6 +1153,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 2,
           "field_mismatches": {
             "budget": {
               "expected": "budget 80000",
@@ -816,9 +1164,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8755030000315855,
+          "ms": 11.284400010481477,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C06",
@@ -829,13 +1185,23 @@
           "route": "clarify",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 1,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8524980000288451,
+          "ms": 8.200899930670857,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C07",
@@ -846,13 +1212,23 @@
           "route": "clarify",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 2,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.2265530000377112,
+          "ms": 9.820800041779876,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C08",
@@ -863,6 +1239,8 @@
           "route": "clarify",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 1,
           "field_mismatches": {
             "budget": {
               "expected": "budget 25000",
@@ -872,9 +1250,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9222929999737062,
+          "ms": 9.474199963733554,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C09",
@@ -885,13 +1271,23 @@
           "route": "clarify",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 3,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8915969999634399,
+          "ms": 8.098600199446082,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C10",
@@ -902,13 +1298,23 @@
           "route": "clarify",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 3,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 5.250930999977754,
+          "ms": 10.70920005440712,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C11",
@@ -919,13 +1325,23 @@
           "route": "park",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9006500000054984,
+          "ms": 4.643999971449375,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C12",
@@ -936,13 +1352,23 @@
           "route": "park",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 1,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.0769360000040251,
+          "ms": 4.4235000386834145,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C13",
@@ -953,13 +1379,23 @@
           "route": "park",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.7535679999932654,
+          "ms": 7.4437998700886965,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C14",
@@ -970,13 +1406,23 @@
           "route": "park",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 1,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9153920000244398,
+          "ms": 4.659700207412243,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C15",
@@ -987,13 +1433,23 @@
           "route": "park",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.0384880000060548,
+          "ms": 4.590200027450919,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C16",
@@ -1004,13 +1460,23 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.7469980000109899,
+          "ms": 8.041500113904476,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C17",
@@ -1021,13 +1487,23 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9471900000335154,
+          "ms": 4.601099994033575,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C18",
@@ -1038,13 +1514,23 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8731489999718178,
+          "ms": 4.382899962365627,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C19",
@@ -1055,13 +1541,23 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.6734379999784323,
+          "ms": 7.3454000521451235,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C20",
@@ -1072,13 +1568,23 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 1,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9215119999907984,
+          "ms": 4.623800050467253,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C21",
@@ -1089,6 +1595,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "budget": {
               "expected": "budget ₹100000",
@@ -1098,9 +1606,11 @@
           "duplicate_expected": true,
           "duplicate_actual": true,
           "duplicate_event": false,
-          "ms": 0.7032129999515746,
+          "ms": 4.106600070372224,
           "cost_usd": 0.0,
-          "provider": "not_called"
+          "provider": "skipped",
+          "prompt_observation": {},
+          "isolated_prompt_call": false
         },
         {
           "id": "C22",
@@ -1111,6 +1621,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 3,
           "field_mismatches": {
             "budget": {
               "expected": "budget ₹100000",
@@ -1120,9 +1632,11 @@
           "duplicate_expected": true,
           "duplicate_actual": true,
           "duplicate_event": true,
-          "ms": 0.5406559999983074,
+          "ms": 1.0223002173006535,
           "cost_usd": 0.0,
-          "provider": "not_called"
+          "provider": "skipped",
+          "prompt_observation": {},
+          "isolated_prompt_call": false
         },
         {
           "id": "C23",
@@ -1133,6 +1647,8 @@
           "route": "warm_followup",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 2,
           "field_mismatches": {
             "budget": {
               "expected": "budget 50000",
@@ -1142,9 +1658,17 @@
           "duplicate_expected": true,
           "duplicate_actual": true,
           "duplicate_event": false,
-          "ms": 1.402157999962128,
+          "ms": 10.642900131642818,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C24",
@@ -1155,13 +1679,21 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8515869999996539,
+          "ms": 4.675900097936392,
           "cost_usd": 0.0,
-          "provider": "guardrail"
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "guardrail",
+            "prompt": "v2",
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C25",
@@ -1172,13 +1704,21 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8525669999812635,
+          "ms": 7.52789992839098,
           "cost_usd": 0.0,
-          "provider": "guardrail"
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "guardrail",
+            "prompt": "v2",
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C26",
@@ -1189,13 +1729,21 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.7001070000001164,
+          "ms": 4.590200027450919,
           "cost_usd": 0.0,
-          "provider": "guardrail"
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "guardrail",
+            "prompt": "v2",
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C27",
@@ -1206,13 +1754,17 @@
           "route": "opt_out",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.5800769999950717,
+          "ms": 4.33629984036088,
           "cost_usd": 0.0,
-          "provider": "not_called"
+          "provider": "skipped",
+          "prompt_observation": {},
+          "isolated_prompt_call": false
         },
         {
           "id": "C28",
@@ -1223,13 +1775,23 @@
           "route": "hot_booking",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 4,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.2943650000352136,
+          "ms": 10.68529998883605,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C29",
@@ -1240,6 +1802,8 @@
           "route": "warm_followup",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 2,
           "field_mismatches": {
             "budget": {
               "expected": "budget 30000",
@@ -1249,9 +1813,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.1073029999693063,
+          "ms": 8.16830014809966,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C30",
@@ -1262,6 +1834,8 @@
           "route": "hot_booking",
           "field_correct": 5,
           "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 2,
           "field_mismatches": {
             "budget": {
               "expected": "budget 50000",
@@ -1271,9 +1845,17 @@
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.9405609999930675,
+          "ms": 9.565900079905987,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C31",
@@ -1284,13 +1866,23 @@
           "route": "clarify",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 2,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 1.201985000022887,
+          "ms": 10.693300049751997,
           "cost_usd": 0.0,
-          "provider": "offline-rules"
+          "provider": "offline-rules",
+          "prompt_observation": {
+            "provider": "offline-rules",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {},
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         },
         {
           "id": "C32",
@@ -1301,13 +1893,21 @@
           "route": "human_review",
           "field_correct": 6,
           "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
           "field_mismatches": {},
           "duplicate_expected": false,
           "duplicate_actual": false,
           "duplicate_event": false,
-          "ms": 0.8283910000272954,
+          "ms": 5.078400019556284,
           "cost_usd": 0.0,
-          "provider": "guardrail"
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "guardrail",
+            "prompt": "v2",
+            "cost_usd": 0.0
+          },
+          "isolated_prompt_call": false
         }
       ]
     }

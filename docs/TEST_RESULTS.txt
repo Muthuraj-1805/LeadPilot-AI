@@ -1,12 +1,19 @@
-/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+Python 3.13 on Windows
+Command: .venv/Scripts/python -m unittest discover -s tests -v
+
+fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
-test_repair (test_workflow.ExtractionTests.test_repair) ... ok
+test_gemini_schema_repair_and_usage (test_workflow.ExtractionTests.test_gemini_schema_repair_and_usage) ... ok
+test_groq_strict_and_timeout_retry (test_workflow.ExtractionTests.test_groq_strict_and_timeout_retry) ... ok
 test_booking (test_workflow.WorkflowTests.test_booking) ... ok
 test_clarification (test_workflow.WorkflowTests.test_clarification) ... ok
 test_cold (test_workflow.WorkflowTests.test_cold) ... ok
+test_conflict_does_not_modify_matched_records (test_workflow.WorkflowTests.test_conflict_does_not_modify_matched_records) ... ok
 test_cross_source_and_replay (test_workflow.WorkflowTests.test_cross_source_and_replay) ... ok
 test_delivery_failure (test_workflow.WorkflowTests.test_delivery_failure) ... ok
 test_expire (test_workflow.WorkflowTests.test_expire) ... ok
+test_explicit_contact_and_phone_normalization (test_workflow.WorkflowTests.test_explicit_contact_and_phone_normalization) ... ok
+test_handover_stops_future_automation (test_workflow.WorkflowTests.test_handover_stops_future_automation) ... ok
 test_hot (test_workflow.WorkflowTests.test_hot) ... ok
 test_http (test_workflow.WorkflowTests.test_http) ... ok
 test_injection (test_workflow.WorkflowTests.test_injection) ... ok
@@ -15,11 +22,17 @@ test_llm_failure (test_workflow.WorkflowTests.test_llm_failure) ... ok
 test_masking (test_workflow.WorkflowTests.test_masking) ... ok
 test_missing_contact (test_workflow.WorkflowTests.test_missing_contact) ... ok
 test_optout (test_workflow.WorkflowTests.test_optout) ... ok
+test_optout_cancels_queued_invitation (test_workflow.WorkflowTests.test_optout_cancels_queued_invitation) ... ok
+test_repeated_invites_and_concurrent_replay (test_workflow.WorkflowTests.test_repeated_invites_and_concurrent_replay) ... ok
 test_review (test_workflow.WorkflowTests.test_review) ... ok
 test_sensitive (test_workflow.WorkflowTests.test_sensitive) ... ok
 test_status (test_workflow.WorkflowTests.test_status) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.139s
+Ran 24 tests in 1.711s
 
 OK
+
+Microsoft Edge (Playwright) against Uvicorn with isolated SQLite.
+Command: .venv/Scripts/python -m tests.browser_check --screenshots docs/screenshots
+Browser verification passed with no console errors.

@@ -1,46 +1,204 @@
-"""Run same ordered cases in isolated DBs; no live delivery or calendar side effects."""
-import argparse, json, os, statistics, tempfile, time
+"""Measure the ordered CRM journey and both extraction variants on synthetic cases."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+import math
+import os
 from pathlib import Path
-from leadpilot.workflow import CRM, normalize
-ROOT=Path(__file__).parent
-CLASSES=['Hot','Warm','Cold']
-def run(cases,variant,mode):
+import statistics
+import tempfile
+import time
+
+from leadpilot.extract import ExtractionError, extract, pricing, provider_settings
+from leadpilot.workflow import CRM, normalize, redact_message
+
+ROOT = Path(__file__).parent
+CLASSES = ('Hot', 'Warm', 'Cold')
+
+
+def fraction(numerator, denominator):
+    return numerator / denominator if denominator else None
+
+
+def run(cases, variant, mode, interval=0):
+    results = []
     with tempfile.TemporaryDirectory() as folder:
-        crm=CRM(folder+'/eval.sqlite',mode,variant)
-        seen={}; results=[]
-        for c in cases:
-            person=c['person']; email=None if person=='NO_CONTACT' else person+'@example.test'
-            p={'name':person,'email':email,'message':c['message'],'submission_id':c['event_id']} if c['source']=='website' else {'event_id':c['event_id'],'sender':{'name':person,'email':email},'message':{'text':c['message']}}
-            event=normalize(c['source'],p); t=time.perf_counter(); r=crm.ingest(event); ms=(time.perf_counter()-t)*1000
-            field=r['qualification']; expected=c['expected_fields']; correct=sum(field.get(k)==v for k,v in expected.items())
-            dup=(r['id']==seen.get(person)) if person in seen else False;seen[person]=r['id']
-            results.append({'id':c['id'],'category':c['category'],'expected_score':c['expected_score'],'score':r['score'],'expected_route':c['expected_route'],'route':r['route'],'field_correct':correct,'field_total':len(expected),'field_mismatches':{k:{'expected':v,'actual':field.get(k)} for k,v in expected.items() if field.get(k)!=v},'duplicate_expected':c['expected_duplicate'],'duplicate_actual':dup,'duplicate_event':r['duplicate_event'],'ms':ms,'cost_usd':r['metrics'].get('cost_usd',0.0),'provider':r['metrics'].get('provider','not_called')})
-        n=len(results); matrix={a:{b:sum(x['expected_score']==a and x['score']==b for x in results) for b in CLASSES} for a in CLASSES}
-        pr={}
-        for c in CLASSES:
-            tp=matrix[c][c]; predicted=sum(matrix[a][c] for a in CLASSES); actual=sum(matrix[c].values());pr[c]={'precision':tp/predicted if predicted else 0,'recall':tp/actual if actual else 0}
-        costs=[x['cost_usd'] for x in results]
-        return dict(variant=variant,accuracy=sum(x['score']==x['expected_score'] for x in results)/n,confusion=matrix,per_class=pr,hot_recall=pr['Hot']['recall'],routing_accuracy=sum(x['route']==x['expected_route'] for x in results)/n,field_accuracy=sum(x['field_correct'] for x in results)/sum(x['field_total'] for x in results),duplicate_accuracy=sum(x['duplicate_expected']==x['duplicate_actual'] for x in results)/n,duplicate_case_accuracy=sum(x['duplicate_actual'] for x in results if x['duplicate_expected'])/sum(x['duplicate_expected'] for x in results),mean_ms=statistics.mean(x['ms'] for x in results),p95_ms=sorted(x['ms'] for x in results)[int(.95*(n-1))],mean_cost_usd=None if None in costs else statistics.mean(costs),unique_leads=len(crm.list()),cases=results)
+        crm = CRM(Path(folder) / 'eval.sqlite', mode, variant)
+        for case in cases:
+            if interval:
+                time.sleep(interval)
+            print(f'{variant} {case["id"]}', flush=True) if mode == 'live' else None
+            person = case['person']
+            contact = {'name': person, 'email': None if person == 'NO_CONTACT' else f'{person}@example.test'}
+            if case['source'] == 'website':
+                payload = contact | {'submission_id': case['event_id'], 'message': case['message']}
+            else:
+                payload = {'event_id': case['event_id'], 'sender': contact, 'message': {'text': case['message']}}
+            event = normalize(case['source'], payload)
+            started = time.perf_counter()
+            lead = crm.ingest(event)
+            elapsed = (time.perf_counter() - started) * 1000
+            pipeline = lead['metrics']
+            observation = pipeline
+            shadow = mode == 'live' and not pipeline.get('model')
+            if shadow:
+                # Run both prompts on the skipped synthetic inputs without routing or delivery.
+                try:
+                    _, observation = extract(redact_message(case['message']), variant, mode)
+                except ExtractionError as error:
+                    observation = error.metrics
+            expected = case['expected_fields']
+            fields = lead['qualification']
+            mismatches = {key: {'expected': value, 'actual': fields.get(key)}
+                          for key, value in expected.items() if value != fields.get(key)}
+            results.append({
+                'id': case['id'], 'category': case['category'], 'expected_score': case['expected_score'],
+                'score': lead['score'], 'expected_route': case['expected_route'], 'route': lead['route'],
+                'field_correct': len(expected) - len(mismatches), 'field_total': len(expected),
+                'populated_field_total': sum(value is not None for value in expected.values()),
+                'populated_field_correct': sum(value is not None and fields.get(key) == value
+                                               for key, value in expected.items()),
+                'field_mismatches': mismatches, 'duplicate_expected': case['expected_duplicate'],
+                'duplicate_actual': lead['duplicate_identity'], 'duplicate_event': lead['duplicate_event'],
+                'ms': elapsed, 'cost_usd': pipeline.get('cost_usd', 0.0),
+                'provider': pipeline.get('provider', 'skipped'), 'prompt_observation': observation,
+                'isolated_prompt_call': shadow,
+            })
+        unique = len(crm.list())
+    n = len(results)
+    matrix = {actual: {predicted: sum(r['expected_score'] == actual and r['score'] == predicted
+                                    for r in results) for predicted in CLASSES} for actual in CLASSES}
+    per_class = {label: {
+        'precision': fraction(matrix[label][label], sum(matrix[a][label] for a in CLASSES)),
+        'recall': fraction(matrix[label][label], sum(matrix[label].values())),
+    } for label in CLASSES}
+    usage = Counter()
+    for row in results:
+        usage.update(row['prompt_observation'].get('usage', {}))
+    costs = [r['cost_usd'] for r in results]
+    prompt_costs = [r['prompt_observation'].get('cost_usd', 0.0) for r in results]
+    return {
+        'variant': variant, 'accuracy': sum(r['expected_score'] == r['score'] for r in results) / n,
+        'confusion': matrix, 'per_class': per_class, 'hot_recall': per_class['Hot']['recall'],
+        'routing_accuracy': sum(r['expected_route'] == r['route'] for r in results) / n,
+        'field_accuracy': fraction(sum(r['field_correct'] for r in results), sum(r['field_total'] for r in results)),
+        'populated_field_accuracy': fraction(sum(r['populated_field_correct'] for r in results),
+                                             sum(r['populated_field_total'] for r in results)),
+        'duplicate_accuracy': sum(r['duplicate_expected'] == r['duplicate_actual'] for r in results) / n,
+        'duplicate_case_accuracy': fraction(sum(r['duplicate_actual'] for r in results if r['duplicate_expected']),
+                                            sum(r['duplicate_expected'] for r in results)),
+        'mean_ms': statistics.mean(r['ms'] for r in results),
+        'p95_ms': sorted(r['ms'] for r in results)[math.ceil(.95 * n) - 1],
+        'mean_cost_usd': None if None in costs else statistics.mean(costs),
+        'mean_prompt_cost_usd': None if None in prompt_costs else statistics.mean(prompt_costs),
+        'usage': dict(usage), 'prompt_failures': sum(r['prompt_observation'].get('provider') == 'failed' for r in results),
+        'prompt_cases': sum(bool(r['prompt_observation'].get('model')) for r in results),
+        'unique_leads': unique, 'cases': results,
+    }
+
+
+def percent(value):
+    return '—' if value is None else f'{value:.1%}'
+
+
+def usd(value):
+    return 'unknown' if value is None else f'${value:.8f}'
+
+
+def report(output):
+    lines = ['# Evaluation report', '', output['note'], '',
+             f"{output['dataset_size']} ordered synthetic cases in independent SQLite databases. "
+             'Latency covers the CRM request through outbox processing. P95 uses nearest rank.',
+             '', '| Variant | Accuracy | Hot recall | Fields | Populated fields | Routing | Duplicates | Mean / p95 ms | CRM cost / lead |',
+             '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+    for run in output['runs']:
+        scores = [percent(run[k]) for k in ('accuracy','hot_recall','field_accuracy','populated_field_accuracy',
+                                             'routing_accuracy','duplicate_accuracy')]
+        lines.append('| ' + ' | '.join([run['variant'], *scores, f"{run['mean_ms']:.2f} / {run['p95_ms']:.2f}",
+                                      usd(run['mean_cost_usd'])]) + ' |')
+        # Detailed tables are appended below the comparison.
+    for run in output['runs']:
+        lines.extend(['', f"## {run['variant']}", '',
+                      f"Tokens across prompt calls (including repairs) {run['usage'] or 'none'}. "
+                      f"Cases attempted with the model {run['prompt_cases']}. Failed extractions {run['prompt_failures']}. "
+                      f"Mean prompt cost including isolated calls {usd(run['mean_prompt_cost_usd'])}.",
+                      f"Duplicate-case recall {percent(run['duplicate_case_accuracy'])}. "
+                      f"Unique leads {run['unique_leads']}.", '',
+                      '| Expected / predicted | Hot | Warm | Cold |', '|---|---:|---:|---:|'])
+        for label in CLASSES:
+            lines.append('| ' + ' | '.join([label, *(str(run['confusion'][label][p]) for p in CLASSES)]) + ' |')
+        lines.extend(['', '| Class | Precision | Recall |', '|---|---:|---:|'])
+        for label, metrics in run['per_class'].items():
+            lines.append(f"| {label} | {percent(metrics['precision'])} | {percent(metrics['recall'])} |")
+        lines.extend(['', '### Case failures', ''])
+        for row in run['cases']:
+            if (row['expected_score'] != row['score'] or row['expected_route'] != row['route']
+                    or row['field_mismatches'] or row['duplicate_expected'] != row['duplicate_actual']
+                    or row['prompt_observation'].get('provider') == 'failed'):
+                lines.append(f"- {row['id']} ({row['category']}) expected {row['expected_score']} / {row['expected_route']}, "
+                             f"observed {row['score']} / {row['route']}. Extraction differences "
+                             f"`{json.dumps(row['field_mismatches'], ensure_ascii=False)}`. "
+                             f"Duplicate expected {row['duplicate_expected']}, observed {row['duplicate_actual']}. "
+                             f"Provider {row['provider']}.")
+    a, b = output['runs']
+    metrics = ('hot_recall', 'accuracy', 'routing_accuracy', 'populated_field_accuracy')
+    ranks = [tuple(r[k] or 0 for k in metrics) for r in (a, b)]
+    pivot = next((k.replace('_', ' ') for k, x, y in zip(metrics,*ranks) if x != y), None)
+    if any(r['prompt_failures'] for r in (a,b)):
+        interpretation = 'A prompt winner is inconclusive because provider failures affected this run.'
+    elif pivot:
+        winner = b if ranks[1] > ranks[0] else a
+        interpretation = f"{winner['variant']} leads on {pivot}, using the comparison priorities below."
+    else:
+        interpretation = 'Both variants tie on Hot recall, score accuracy, routing, and populated field accuracy.'
+    lines.extend(['', '## Interpretation', '', interpretation,
+                  'Priority order is Hot recall, classification accuracy, routing accuracy, then populated field accuracy.',
+                  'Extraction uses exact labelled values, so equivalent wording can count as a mismatch. '
+                  'The small development dataset and self-reported confidence limit generalization.'])
+    return '\n'.join(lines) + '\n'
+
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--mode',choices=['offline','live'],default='offline');a=p.parse_args()
-    if a.mode=='live' and not os.getenv('OPENAI_API_KEY'):p.error('OPENAI_API_KEY required for live evaluation')
-    for k in ('DELIVERY_WEBHOOK_URL','GOOGLE_ACCESS_TOKEN'):os.environ.pop(k,None)
-    cases=json.loads((ROOT/'dataset.json').read_text())
-    output={'mode':a.mode,'note':'Offline rule variants are a fallback baseline, not measured LLM prompt performance.' if a.mode=='offline' else 'Live model prompt comparison; delivery and calendar simulated. Costs require configured rates.','dataset_size':len(cases),'runs':[run(cases,v,a.mode) for v in ('v1','v2')]}
-    path=ROOT/('results.json' if a.mode=='offline' else 'live_results.json');path.write_text(json.dumps(output,indent=2,ensure_ascii=False))
-    lines=['# Evaluation report','',output['note'],f"\n{len(cases)} hand-authored synthetic cases; both variants use identical ordered inputs and separate clean SQLite databases. Confusion: rows actual, columns predicted.",'','| Variant | Score accuracy | Hot recall | Extraction | Routing | Duplicate cases | Mean ms | P95 ms | Cost/lead USD |','|---|---:|---:|---:|---:|---:|---:|---:|---:|']
-    for r in output['runs']:
-        lines.append(f"| {r['variant']} | {r['accuracy']:.1%} | {r['hot_recall']:.1%} | {r['field_accuracy']:.1%} | {r['routing_accuracy']:.1%} | {r['duplicate_case_accuracy']:.1%} | {r['mean_ms']:.2f} | {r['p95_ms']:.2f} | {r['mean_cost_usd']} |")
-    for r in output['runs']:
-        lines.extend(['',f"## {r['variant']} confusion matrix", '| Actual / predicted | Hot | Warm | Cold |','|---|---:|---:|---:|'])
-        for k,row in r['confusion'].items():lines.append('| '+k+' | '+' | '.join(str(row[c]) for c in CLASSES)+' |')
-        lines.extend(['','| Class | Precision | Recall |','|---|---:|---:|'])
-        for k,x in r['per_class'].items(): lines.append(f"| {k} | {x['precision']:.1%} | {x['recall']:.1%} |")
-        lines.extend(['','### Failure analysis'])
-        for x in r['cases']:
-            if x['expected_score']!=x['score'] or x['expected_route']!=x['route'] or x['field_mismatches']:
-                lines.append(f"- {x['id']} ({x['category']}): score {x['expected_score']} → {x['score']}; route {x['expected_route']} → {x['route']}; extraction differences: {json.dumps(x['field_mismatches'],ensure_ascii=False)}.")
-    lines.extend(['','## Interpretation','v2 extends the offline vocabulary for typo and multilingual recognition. Choose it if measured hot recall and accuracy improve; both variants retain identical guardrails and scoring. The synthetic, development-tuned sample is not a real-world held-out benchmark. Confidence is heuristic, not calibrated. Live v1/v2 prompt results require an API key; no live accuracy, latency or cost is claimed. Field accuracy counts exact normalized matches, including nulls; it may overstate accuracy on sparse messages. Time includes SQLite and simulated delivery, not network latency.'])
-    (ROOT/('REPORT.md' if a.mode=='offline' else 'LIVE_REPORT.md')).write_text('\n'.join(lines)+'\n')
-    print('\n'.join(lines[:8]))
-if __name__=='__main__':main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--mode', choices=['offline', 'live'], default='offline')
+    mode = parser.parse_args().mode
+    provider = model = None
+    interval = 0
+    if mode == 'live':
+        provider, model, key_name = provider_settings()
+        if not os.getenv(key_name):
+            parser.error(f'Configure {key_name} in the environment or ignored .env for live evaluation')
+        interval = float(os.getenv('EVAL_REQUEST_INTERVAL_SECONDS', '7'))
+        if not math.isfinite(interval) or interval < 0:
+            parser.error('EVAL_REQUEST_INTERVAL_SECONDS must be finite and nonnegative')
+        rates = pricing(provider, model)
+        if any(rate is None for rate in rates):
+            parser.error('Configure input, cached input and output rates for the selected model')
+        try:
+            extract('Synthetic preflight: Need a website.', 'v1', 'live')
+        except ExtractionError as error:
+            parser.error(str(error))
+    for key in ('DELIVERY_WEBHOOK_URL', 'GOOGLE_ACCESS_TOKEN'):
+        os.environ.pop(key, None)
+    raw = (ROOT / 'dataset.json').read_bytes()
+    cases = json.loads(raw)
+    output = {
+        'mode': mode, 'model': model, 'provider': provider, 'tier': os.getenv('LLM_TIER', 'free') if provider else None, 'dataset_size': len(cases),
+        'dataset_sha256': hashlib.sha256(raw).hexdigest(),
+        'note': ('Deterministic offline rule baseline. External API spend was zero.'
+                 if mode == 'offline' else
+                 f'Live {provider} extraction ({model}) with simulated delivery and calendar. Cases skipped by CRM safety or replay gates '
+                 'receive isolated prompt calls. Their model outputs cannot affect CRM routes, metrics or outbound actions. '
+                 'Cost estimates use measured tokens and the configured billing tier. Free tier is an operator setting.'),
+        'runs': [run(cases, variant, mode, interval) for variant in ('v1', 'v2')],
+    }
+    result_file, report_file = ('results.json', 'REPORT.md') if mode == 'offline' else ('live_results.json', 'LIVE_REPORT.md')
+    (ROOT / result_file).write_text(json.dumps(output, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    readable = report(output)
+    (ROOT / report_file).write_text(readable, encoding='utf-8')
+    print('\n'.join(readable.splitlines()[0:9]))
+
+
+if __name__ == '__main__':
+    main()

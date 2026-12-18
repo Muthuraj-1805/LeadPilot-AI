@@ -12,3 +12,12 @@
 9. **Why v2?** Its offline vocabulary recovered noisy hot leads that v1 missed. Do not equate offline rules with LLM results. Show case IDs and mismatches in report. Run live comparison before submission and interpret results rather than claiming the offline 100% generalizes.
 10. **What is incomplete?** Real social/delivery/calendar integrations and live LLM credentials are not verified; scheduler, auth, identity verification, independent validation and true availability checks are production work.
 11. **AI disclosure:** explain what ChatGPT generated, then demonstrate you have read code, edited/tested it and can defend decisions. Do not claim you wrote all code manually.
+
+### Suggested interview flow
+
+1. Minutes 0–3. Describe the problem and show the architecture diagram.
+2. Minutes 3–11. Replay Hot booking, Warm clarification and opt-out, Cold parking, and adversarial review inside the CRM.
+3. Minutes 11–16. Follow one event through the identity index, state transition, transaction and delivery key. Explain how a receiver deduplicates retries after a partial failure.
+4. Minutes 16–22. Compare the two live prompts using Hot recall, score accuracy, routing and populated field extraction. Open a failure case, explain how exact matching treats wording differences, and distinguish provider latency from the offline baseline.
+5. Minutes 22–26. Explain bounded model permissions, the local trust boundary, optional connectors and the production costs of a SQLite write lock around a model call.
+6. Minutes 26–30. Take questions. Be ready to sketch a worker-based design and an independently labelled holdout.

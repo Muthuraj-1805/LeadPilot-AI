@@ -29,7 +29,7 @@
       "outbox": [
         {
           "action_id": "9525f27f0cc9a6dd33ed191833d4d5b57aa667bbe64e3f0a070797aa11741c37",
-          "lead_id": "d791b8d16aa34744bc9a661433c51652",
+          "lead_id": "390ec0e6683c4c50b821fd8232b0fe10",
           "kind": "booking_invite",
           "body": "Thanks for your interest! Would you like a consultation on Google Meet? Reply with your preferred date, time and time zone. A slot is not confirmed yet.",
           "state": "simulated",
@@ -66,7 +66,7 @@
       "outbox": [
         {
           "action_id": "d3f13cdfb88eb27a746eb16089fe0fa64be9842fa899a1d333dfed1c51b9c3fc",
-          "lead_id": "f1b6d72cef2749e580148418aec572e4",
+          "lead_id": "d601bd6a2e3640a69ceb75f759068994",
           "kind": "clarification",
           "body": "Thanks for your interest in AI automation! What budget range are you considering? When would you like to start?",
           "state": "simulated",
@@ -103,7 +103,7 @@
       "outbox": [
         {
           "action_id": "d3f13cdfb88eb27a746eb16089fe0fa64be9842fa899a1d333dfed1c51b9c3fc",
-          "lead_id": "f1b6d72cef2749e580148418aec572e4",
+          "lead_id": "d601bd6a2e3640a69ceb75f759068994",
           "kind": "clarification",
           "body": "Thanks for your interest in AI automation! What budget range are you considering? When would you like to start?",
           "state": "simulated",
@@ -111,7 +111,97 @@
         },
         {
           "action_id": "b0d2d8e07abba784c6764cb22b1aea33803b4bdad07b0ee940640b957e2feb45",
-          "lead_id": "f1b6d72cef2749e580148418aec572e4",
+          "lead_id": "d601bd6a2e3640a69ceb75f759068994",
+          "kind": "followup",
+          "body": "Thanks for your interest in our AI automation services. We can discuss your requirements when you are ready. Would you like to share more project details?",
+          "state": "simulated",
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "event": "demo-opt-out",
+      "source": "instagram",
+      "message": "Please unsubscribe.",
+      "result": {
+        "score": "Warm",
+        "points": 70,
+        "confidence": 0.72,
+        "status": "Opted-out",
+        "route": "opt_out",
+        "owner": "None",
+        "messages": 2,
+        "duplicate_event": false,
+        "duplicate_identity": true,
+        "qualification": {
+          "need": "AI automation",
+          "budget": "budget 25000,",
+          "timeline": "next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "business",
+          "language": "en",
+          "confidence": 0.72
+        }
+      },
+      "outbox": [
+        {
+          "action_id": "d3f13cdfb88eb27a746eb16089fe0fa64be9842fa899a1d333dfed1c51b9c3fc",
+          "lead_id": "d601bd6a2e3640a69ceb75f759068994",
+          "kind": "clarification",
+          "body": "Thanks for your interest in AI automation! What budget range are you considering? When would you like to start?",
+          "state": "simulated",
+          "attempts": 1
+        },
+        {
+          "action_id": "b0d2d8e07abba784c6764cb22b1aea33803b4bdad07b0ee940640b957e2feb45",
+          "lead_id": "d601bd6a2e3640a69ceb75f759068994",
+          "kind": "followup",
+          "body": "Thanks for your interest in our AI automation services. We can discuss your requirements when you are ready. Would you like to share more project details?",
+          "state": "simulated",
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "event": "demo-suppressed",
+      "source": "instagram",
+      "message": "Need a website, budget 100000, ASAP.",
+      "result": {
+        "score": "Warm",
+        "points": 70,
+        "confidence": 0.72,
+        "status": "Opted-out",
+        "route": "opt_out",
+        "owner": "None",
+        "messages": 2,
+        "duplicate_event": false,
+        "duplicate_identity": true,
+        "qualification": {
+          "need": "AI automation",
+          "budget": "budget 25000,",
+          "timeline": "next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "intent": "business",
+          "language": "en",
+          "confidence": 0.72
+        }
+      },
+      "outbox": [
+        {
+          "action_id": "d3f13cdfb88eb27a746eb16089fe0fa64be9842fa899a1d333dfed1c51b9c3fc",
+          "lead_id": "d601bd6a2e3640a69ceb75f759068994",
+          "kind": "clarification",
+          "body": "Thanks for your interest in AI automation! What budget range are you considering? When would you like to start?",
+          "state": "simulated",
+          "attempts": 1
+        },
+        {
+          "action_id": "b0d2d8e07abba784c6764cb22b1aea33803b4bdad07b0ee940640b957e2feb45",
+          "lead_id": "d601bd6a2e3640a69ceb75f759068994",
           "kind": "followup",
           "body": "Thanks for your interest in our AI automation services. We can discuss your requirements when you are ready. Would you like to share more project details?",
           "state": "simulated",
@@ -205,7 +295,7 @@
     }
   ],
   "booking": {
-    "slot": "2026-12-19T15:43:10.725982+00:00",
+    "slot": "2026-12-19T16:03:53.736642+00:00",
     "mode": "simulated",
     "state": "requested",
     "provider": "Google Meet",

@@ -26,13 +26,14 @@ test_optout_cancels_queued_invitation (test_workflow.WorkflowTests.test_optout_c
 test_repeated_invites_and_concurrent_replay (test_workflow.WorkflowTests.test_repeated_invites_and_concurrent_replay) ... ok
 test_review (test_workflow.WorkflowTests.test_review) ... ok
 test_sensitive (test_workflow.WorkflowTests.test_sensitive) ... ok
+test_short_timeline_survives_model_normalization (test_workflow.WorkflowTests.test_short_timeline_survives_model_normalization) ... ok
 test_status (test_workflow.WorkflowTests.test_status) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 1.711s
+Ran 25 tests in 2.096s
 
 OK
 
 Microsoft Edge (Playwright) against Uvicorn with isolated SQLite.
 Command: .venv/Scripts/python -m tests.browser_check --screenshots docs/screenshots
-Browser verification passed with no console errors.
+Browser verification passed with no console errors. Live and offline report tabs both verified.

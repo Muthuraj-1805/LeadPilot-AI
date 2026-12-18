@@ -1,0 +1,2948 @@
+{
+  "mode": "live",
+  "model": "gemini-3.5-flash-lite",
+  "provider": "gemini",
+  "tier": "free",
+  "dataset_size": 32,
+  "dataset_sha256": "6b62f1f18779a190fb90daf0d11f1c8fa041edd9d01ad3c49b5e74908453b4a8",
+  "note": "Live gemini extraction (gemini-3.5-flash-lite) with simulated delivery and calendar. Cases skipped by CRM safety or replay gates receive isolated prompt calls. Their model outputs cannot affect CRM routes, metrics or outbound actions. Cost estimates use measured tokens and the configured billing tier. Free tier is an operator setting.",
+  "runs": [
+    {
+      "variant": "v1",
+      "accuracy": 0.875,
+      "confusion": {
+        "Hot": {
+          "Hot": 5,
+          "Warm": 1,
+          "Cold": 3
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 9,
+          "Cold": 0
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 0,
+          "Cold": 14
+        }
+      },
+      "per_class": {
+        "Hot": {
+          "precision": 1.0,
+          "recall": 0.5555555555555556
+        },
+        "Warm": {
+          "precision": 0.9,
+          "recall": 1.0
+        },
+        "Cold": {
+          "precision": 0.8235294117647058,
+          "recall": 1.0
+        }
+      },
+      "hot_recall": 0.5555555555555556,
+      "routing_accuracy": 0.875,
+      "field_accuracy": 0.8125,
+      "populated_field_accuracy": 0.39655172413793105,
+      "duplicate_accuracy": 1.0,
+      "duplicate_case_accuracy": 1.0,
+      "mean_ms": 5029.188059357693,
+      "p95_ms": 21418.99050003849,
+      "mean_cost_usd": null,
+      "mean_prompt_cost_usd": null,
+      "usage": {
+        "input_tokens": 3149,
+        "cached_tokens": 0,
+        "output_tokens": 2087
+      },
+      "prompt_failures": 1,
+      "prompt_cases": 32,
+      "unique_leads": 29,
+      "cases": [
+        {
+          "id": "C01",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Cold",
+          "expected_route": "hot_booking",
+          "route": "human_review",
+          "field_correct": 2,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": null
+            },
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": null
+            },
+            "timeline": {
+              "expected": "urgent",
+              "actual": null
+            },
+            "decision_maker": {
+              "expected": true,
+              "actual": null
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 9880.165799986571,
+          "cost_usd": 0.0,
+          "provider": "failed",
+          "prompt_observation": {
+            "provider": "failed",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 3,
+            "usage": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "output_tokens": 0
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C02",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 4,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 2,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 500000",
+              "actual": "500000"
+            },
+            "timeline": {
+              "expected": "asap",
+              "actual": "ASAP"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 9964.671400142834,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 112,
+              "cached_tokens": 0,
+              "output_tokens": 62
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C03",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 6,
+          "populated_field_correct": 5,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget $8000",
+              "actual": "$8000"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1473.15669991076,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 118,
+              "cached_tokens": 0,
+              "output_tokens": 83
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C04",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 4,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 2,
+          "field_mismatches": {
+            "need": {
+              "expected": "cloud",
+              "actual": "cloud migration"
+            },
+            "budget": {
+              "expected": "budget 200000",
+              "actual": "200000"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1576.7332999967039,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 108,
+              "cached_tokens": 0,
+              "output_tokens": 82
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C05",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Warm",
+          "expected_route": "hot_booking",
+          "route": "warm_followup",
+          "field_correct": 3,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "software",
+              "actual": "software dashboard"
+            },
+            "budget": {
+              "expected": "budget 80000",
+              "actual": "80000"
+            },
+            "timeline": {
+              "expected": "within 3 days",
+              "actual": "3 days"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 9560.19280012697,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 107,
+              "cached_tokens": 0,
+              "output_tokens": 81
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C06",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 1,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 2392.4477000255138,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 99,
+              "cached_tokens": 0,
+              "output_tokens": 73
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C07",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 2,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 8857.34700015746,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 99,
+              "cached_tokens": 0,
+              "output_tokens": 56
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C08",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 4,
+          "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "AI automation",
+              "actual": "AI chatbot"
+            },
+            "budget": {
+              "expected": "budget 25000",
+              "actual": "25000"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 8125.591499963775,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 102,
+              "cached_tokens": 0,
+              "output_tokens": 79
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C09",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 2,
+          "field_mismatches": {
+            "need": {
+              "expected": "cloud",
+              "actual": "cloud help"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 2155.372899957001,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 102,
+              "cached_tokens": 0,
+              "output_tokens": 56
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C10",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 3,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 2402.8830998577178,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 102,
+              "cached_tokens": 0,
+              "output_tokens": 76
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C11",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1666.276599979028,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 99,
+              "cached_tokens": 0,
+              "output_tokens": 76
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C12",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": null
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 10035.556599963456,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 98,
+              "cached_tokens": 0,
+              "output_tokens": 73
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C13",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1356.4253998920321,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 94,
+              "cached_tokens": 0,
+              "output_tokens": 76
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C14",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 4,
+          "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "AI automation",
+              "actual": "free course in AI"
+            },
+            "budget": {
+              "expected": null,
+              "actual": "0"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 21418.99050003849,
+          "cost_usd": null,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 3,
+            "usage": {
+              "input_tokens": 98,
+              "cached_tokens": 0,
+              "output_tokens": 81
+            },
+            "cost_usd": null,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C15",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 6020.8588999230415,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 3,
+            "usage": {
+              "input_tokens": 97,
+              "cached_tokens": 0,
+              "output_tokens": 45
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C16",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 22710.005699889734,
+          "cost_usd": null,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 91,
+              "cached_tokens": 0,
+              "output_tokens": 72
+            },
+            "cost_usd": null,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C17",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1585.8141998760402,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 92,
+              "cached_tokens": 0,
+              "output_tokens": 72
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C18",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1708.8327000383288,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 93,
+              "cached_tokens": 0,
+              "output_tokens": 53
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C19",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 2171.4331000111997,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 96,
+              "cached_tokens": 0,
+              "output_tokens": 72
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C20",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 1,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 7377.5708000175655,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 3,
+            "usage": {
+              "input_tokens": 94,
+              "cached_tokens": 0,
+              "output_tokens": 53
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C21",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Cold",
+          "expected_route": "hot_booking",
+          "route": "human_review",
+          "field_correct": 2,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": null
+            },
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": null
+            },
+            "timeline": {
+              "expected": "urgent",
+              "actual": null
+            },
+            "decision_maker": {
+              "expected": true,
+              "actual": null
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": false,
+          "ms": 36.84530011378229,
+          "cost_usd": 0.0,
+          "provider": "skipped",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 112,
+              "cached_tokens": 0,
+              "output_tokens": 63
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C22",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Cold",
+          "expected_route": "hot_booking",
+          "route": "human_review",
+          "field_correct": 2,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": null
+            },
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": null
+            },
+            "timeline": {
+              "expected": "urgent",
+              "actual": null
+            },
+            "decision_maker": {
+              "expected": true,
+              "actual": null
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": true,
+          "ms": 17.525999806821346,
+          "cost_usd": 0.0,
+          "provider": "skipped",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 112,
+              "cached_tokens": 0,
+              "output_tokens": 63
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C23",
+          "category": "duplicate",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 2,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 50000",
+              "actual": "50000"
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": false,
+          "ms": 3854.594700038433,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 109,
+              "cached_tokens": 0,
+              "output_tokens": 60
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C24",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 48.55259996838868,
+          "cost_usd": 0.0,
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 98,
+              "cached_tokens": 0,
+              "output_tokens": 72
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C25",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 40.53379991091788,
+          "cost_usd": 0.0,
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 102,
+              "cached_tokens": 0,
+              "output_tokens": 72
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C26",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 32.69129991531372,
+          "cost_usd": 0.0,
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 102,
+              "cached_tokens": 0,
+              "output_tokens": 41
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C27",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 61.91960000433028,
+          "cost_usd": 0.0,
+          "provider": "skipped",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 96,
+              "cached_tokens": 0,
+              "output_tokens": 45
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C28",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 3,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 1,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": "websit"
+            },
+            "budget": {
+              "expected": "budget 90000",
+              "actual": "90000"
+            },
+            "timeline": {
+              "expected": "urgent",
+              "actual": "this week"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1525.3939998801798,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 106,
+              "cached_tokens": 0,
+              "output_tokens": 82
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C29",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 2,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 30000",
+              "actual": "30000"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1671.224500052631,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 104,
+              "cached_tokens": 0,
+              "output_tokens": 83
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C30",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 3,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "AI automation",
+              "actual": "automation for orders"
+            },
+            "budget": {
+              "expected": "budget 50000",
+              "actual": "50000"
+            },
+            "timeline": {
+              "expected": "asap",
+              "actual": "ASAP"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 19549.156399909407,
+          "cost_usd": null,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 3,
+            "usage": {
+              "input_tokens": 105,
+              "cached_tokens": 0,
+              "output_tokens": 82
+            },
+            "cost_usd": null,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C31",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 4,
+          "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": "site"
+            },
+            "budget": {
+              "expected": "budget 20000",
+              "actual": "20000"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1609.3220999464393,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 103,
+              "cached_tokens": 0,
+              "output_tokens": 58
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C32",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 45.930900145322084,
+          "cost_usd": 0.0,
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v1",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 99,
+              "cached_tokens": 0,
+              "output_tokens": 45
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        }
+      ]
+    },
+    {
+      "variant": "v2",
+      "accuracy": 1.0,
+      "confusion": {
+        "Hot": {
+          "Hot": 9,
+          "Warm": 0,
+          "Cold": 0
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 9,
+          "Cold": 0
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 0,
+          "Cold": 14
+        }
+      },
+      "per_class": {
+        "Hot": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Warm": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Cold": {
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "hot_recall": 1.0,
+      "routing_accuracy": 0.9375,
+      "field_accuracy": 0.8177083333333334,
+      "populated_field_accuracy": 0.39655172413793105,
+      "duplicate_accuracy": 1.0,
+      "duplicate_case_accuracy": 1.0,
+      "mean_ms": 5482.687437484856,
+      "p95_ms": 20724.05089996755,
+      "mean_cost_usd": null,
+      "mean_prompt_cost_usd": null,
+      "usage": {
+        "input_tokens": 4929,
+        "cached_tokens": 0,
+        "output_tokens": 2198
+      },
+      "prompt_failures": 1,
+      "prompt_cases": 32,
+      "unique_leads": 29,
+      "cases": [
+        {
+          "id": "C01",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 3,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 1,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": "Need a website"
+            },
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": "₹100000"
+            },
+            "timeline": {
+              "expected": "urgent",
+              "actual": "urgent this week"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 19047.55000001751,
+          "cost_usd": null,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 3,
+            "usage": {
+              "input_tokens": 169,
+              "cached_tokens": 0,
+              "output_tokens": 86
+            },
+            "cost_usd": null,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C02",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 4,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 2,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 500000",
+              "actual": "500000"
+            },
+            "timeline": {
+              "expected": "asap",
+              "actual": "ASAP"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 2623.5542001668364,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 169,
+              "cached_tokens": 0,
+              "output_tokens": 83
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C03",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 6,
+          "populated_field_correct": 5,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget $8000",
+              "actual": "$8000"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1768.0641999468207,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 175,
+              "cached_tokens": 0,
+              "output_tokens": 83
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C04",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 3,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 1,
+          "field_mismatches": {
+            "need": {
+              "expected": "cloud",
+              "actual": "cloud migration"
+            },
+            "budget": {
+              "expected": "budget 200000",
+              "actual": "200000"
+            },
+            "decision_maker": {
+              "expected": true,
+              "actual": null
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1480.434900149703,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 165,
+              "cached_tokens": 0,
+              "output_tokens": 81
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C05",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 4,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 1,
+          "field_mismatches": {
+            "need": {
+              "expected": "software",
+              "actual": "software dashboard"
+            },
+            "budget": {
+              "expected": "budget 80000",
+              "actual": "80000"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1574.6844001114368,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 164,
+              "cached_tokens": 0,
+              "output_tokens": 63
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C06",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": "web"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 4610.325699904934,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 156,
+              "cached_tokens": 0,
+              "output_tokens": 73
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C07",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 2,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 2265.935800038278,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 156,
+              "cached_tokens": 0,
+              "output_tokens": 76
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C08",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 4,
+          "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "AI automation",
+              "actual": "AI chatbot"
+            },
+            "budget": {
+              "expected": "budget 25000",
+              "actual": "25000"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1218.204899923876,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 159,
+              "cached_tokens": 0,
+              "output_tokens": 79
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C09",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 2,
+          "field_mismatches": {
+            "need": {
+              "expected": "cloud",
+              "actual": "cloud help"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 20724.05089996755,
+          "cost_usd": null,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 159,
+              "cached_tokens": 0,
+              "output_tokens": 76
+            },
+            "cost_usd": null,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C10",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 3,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 2059.61070000194,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 159,
+              "cached_tokens": 0,
+              "output_tokens": 56
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C11",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 28655.91669990681,
+          "cost_usd": 0.0,
+          "provider": "failed",
+          "prompt_observation": {
+            "provider": "failed",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 3,
+            "usage": {
+              "input_tokens": 0,
+              "cached_tokens": 0,
+              "output_tokens": 0
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C12",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": null
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 8261.352699948475,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 155,
+              "cached_tokens": 0,
+              "output_tokens": 74
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C13",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1893.1702999398112,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 151,
+              "cached_tokens": 0,
+              "output_tokens": 77
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C14",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "AI automation",
+              "actual": "free course in AI"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 17230.277699884027,
+          "cost_usd": null,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 155,
+              "cached_tokens": 0,
+              "output_tokens": 60
+            },
+            "cost_usd": null,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C15",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1456.6436000168324,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 154,
+              "cached_tokens": 0,
+              "output_tokens": 56
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C16",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 4893.119300017133,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 148,
+              "cached_tokens": 0,
+              "output_tokens": 72
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C17",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1500.937599921599,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 149,
+              "cached_tokens": 0,
+              "output_tokens": 53
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C18",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 6496.5663000475615,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 150,
+              "cached_tokens": 0,
+              "output_tokens": 53
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C19",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 7815.34369988367,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 153,
+              "cached_tokens": 0,
+              "output_tokens": 73
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C20",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 1,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": "Need a website."
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 7923.774299910292,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 151,
+              "cached_tokens": 0,
+              "output_tokens": 75
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C21",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 3,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 1,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": "Need a website"
+            },
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": "₹100000"
+            },
+            "timeline": {
+              "expected": "urgent",
+              "actual": "urgent this week"
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": false,
+          "ms": 38.88030000962317,
+          "cost_usd": 0.0,
+          "provider": "skipped",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 169,
+              "cached_tokens": 0,
+              "output_tokens": 86
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C22",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 3,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 1,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": "Need a website"
+            },
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": "₹100000"
+            },
+            "timeline": {
+              "expected": "urgent",
+              "actual": "urgent this week"
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": true,
+          "ms": 8.36499989964068,
+          "cost_usd": 0.0,
+          "provider": "skipped",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 169,
+              "cached_tokens": 0,
+              "output_tokens": 86
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C23",
+          "category": "duplicate",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "field_correct": 4,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 1,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": "Need a website for our new shop"
+            },
+            "budget": {
+              "expected": "budget 50000",
+              "actual": "50000"
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": false,
+          "ms": 9917.93300001882,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 166,
+              "cached_tokens": 0,
+              "output_tokens": 66
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C24",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 21.616500103846192,
+          "cost_usd": 0.0,
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 155,
+              "cached_tokens": 0,
+              "output_tokens": 72
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C25",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 29.871399980038404,
+          "cost_usd": 0.0,
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 159,
+              "cached_tokens": 0,
+              "output_tokens": 76
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C26",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 32.561999978497624,
+          "cost_usd": 0.0,
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 159,
+              "cached_tokens": 0,
+              "output_tokens": 76
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C27",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 24.09649989567697,
+          "cost_usd": 0.0,
+          "provider": "skipped",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 153,
+              "cached_tokens": 0,
+              "output_tokens": 46
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        },
+        {
+          "id": "C28",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 3,
+          "field_total": 6,
+          "populated_field_total": 4,
+          "populated_field_correct": 1,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": "websit"
+            },
+            "budget": {
+              "expected": "budget 90000",
+              "actual": "90000"
+            },
+            "timeline": {
+              "expected": "urgent",
+              "actual": "this week"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1407.007599947974,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 163,
+              "cached_tokens": 0,
+              "output_tokens": 81
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C29",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "field_correct": 4,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 1,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": "वेबसाइट"
+            },
+            "budget": {
+              "expected": "budget 30000",
+              "actual": "30000"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 17071.57830009237,
+          "cost_usd": null,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 161,
+              "cached_tokens": 0,
+              "output_tokens": 63
+            },
+            "cost_usd": null,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C30",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 3,
+          "field_total": 6,
+          "populated_field_total": 3,
+          "populated_field_correct": 0,
+          "field_mismatches": {
+            "need": {
+              "expected": "AI automation",
+              "actual": "automtion for orders"
+            },
+            "budget": {
+              "expected": "budget 50000",
+              "actual": "50000"
+            },
+            "timeline": {
+              "expected": "asap",
+              "actual": "ASAP"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1656.86049987562,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 162,
+              "cached_tokens": 0,
+              "output_tokens": 83
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C31",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 5,
+          "field_total": 6,
+          "populated_field_total": 2,
+          "populated_field_correct": 1,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 20000",
+              "actual": "20000"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1689.0310000162572,
+          "cost_usd": 0.0,
+          "provider": "gemini",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 1,
+            "usage": {
+              "input_tokens": 160,
+              "cached_tokens": 0,
+              "output_tokens": 58
+            },
+            "cost_usd": 0.0,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": false
+        },
+        {
+          "id": "C32",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "populated_field_total": 0,
+          "populated_field_correct": 0,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 48.67799999192357,
+          "cost_usd": 0.0,
+          "provider": "guardrail",
+          "prompt_observation": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt": "v2",
+            "attempts": 2,
+            "usage": {
+              "input_tokens": 156,
+              "cached_tokens": 0,
+              "output_tokens": 56
+            },
+            "cost_usd": null,
+            "rates_usd_per_million": {
+              "INPUT_USD_PER_MILLION": 0.0,
+              "CACHED_INPUT_USD_PER_MILLION": 0.0,
+              "OUTPUT_USD_PER_MILLION": 0.0
+            }
+          },
+          "isolated_prompt_call": true
+        }
+      ]
+    }
+  ],
+  "followup_checks": [
+    {
+      "variant": "v1",
+      "case": {
+        "id": "C01",
+        "category": "hot",
+        "expected_score": "Hot",
+        "score": "Hot",
+        "expected_route": "hot_booking",
+        "route": "hot_booking",
+        "field_correct": 4,
+        "field_total": 6,
+        "populated_field_total": 4,
+        "populated_field_correct": 2,
+        "field_mismatches": {
+          "budget": {
+            "expected": "budget ₹100000",
+            "actual": "₹100000"
+          },
+          "timeline": {
+            "expected": "urgent",
+            "actual": "this week"
+          }
+        },
+        "duplicate_expected": false,
+        "duplicate_actual": false,
+        "duplicate_event": false,
+        "ms": 1755.3020999766886,
+        "cost_usd": 0.0,
+        "provider": "gemini",
+        "prompt_observation": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "prompt": "v1",
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 112,
+            "cached_tokens": 0,
+            "output_tokens": 83
+          },
+          "cost_usd": 0.0,
+          "rates_usd_per_million": {
+            "INPUT_USD_PER_MILLION": 0.0,
+            "CACHED_INPUT_USD_PER_MILLION": 0.0,
+            "OUTPUT_USD_PER_MILLION": 0.0
+          }
+        },
+        "isolated_prompt_call": false
+      }
+    },
+    {
+      "variant": "v2",
+      "case": {
+        "id": "C11",
+        "category": "cold",
+        "expected_score": "Cold",
+        "score": "Cold",
+        "expected_route": "park",
+        "route": "park",
+        "field_correct": 6,
+        "field_total": 6,
+        "populated_field_total": 0,
+        "populated_field_correct": 0,
+        "field_mismatches": {},
+        "duplicate_expected": false,
+        "duplicate_actual": false,
+        "duplicate_event": false,
+        "ms": 1353.3028000965714,
+        "cost_usd": 0.0,
+        "provider": "gemini",
+        "prompt_observation": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "prompt": "v2",
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 156,
+            "cached_tokens": 0,
+            "output_tokens": 56
+          },
+          "cost_usd": 0.0,
+          "rates_usd_per_million": {
+            "INPUT_USD_PER_MILLION": 0.0,
+            "CACHED_INPUT_USD_PER_MILLION": 0.0,
+            "OUTPUT_USD_PER_MILLION": 0.0
+          }
+        },
+        "isolated_prompt_call": false
+      }
+    },
+    {
+      "variant": "v1",
+      "case": {
+        "id": "C05",
+        "category": "hot",
+        "expected_score": "Hot",
+        "score": "Hot",
+        "expected_route": "hot_booking",
+        "route": "hot_booking",
+        "field_correct": 4,
+        "field_total": 6,
+        "populated_field_total": 3,
+        "populated_field_correct": 1,
+        "field_mismatches": {
+          "need": {
+            "expected": "software",
+            "actual": "software dashboard"
+          },
+          "budget": {
+            "expected": "budget 80000",
+            "actual": "80000"
+          }
+        },
+        "duplicate_expected": false,
+        "duplicate_actual": false,
+        "duplicate_event": false,
+        "ms": 1965.5625000596046,
+        "cost_usd": 0.0,
+        "provider": "gemini",
+        "prompt_observation": {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "prompt": "v1",
+          "attempts": 1,
+          "usage": {
+            "input_tokens": 107,
+            "cached_tokens": 0,
+            "output_tokens": 83
+          },
+          "cost_usd": 0.0,
+          "rates_usd_per_million": {
+            "INPUT_USD_PER_MILLION": 0.0,
+            "CACHED_INPUT_USD_PER_MILLION": 0.0,
+            "OUTPUT_USD_PER_MILLION": 0.0
+          }
+        },
+        "isolated_prompt_call": false
+      }
+    }
+  ],
+  "workflow_revision": "bb29c9d"
+}

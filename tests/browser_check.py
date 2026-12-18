@@ -117,6 +117,12 @@ def verify(page, base, db, images, pause):
     tab('evaluation')
     expect(page.get_by_role('heading', name='Confusion matrix').first).to_be_visible()
     expect(page.get_by_role('heading', name='Confusion matrix')).to_have_count(2)
+    if page.locator('[data-eval="live"]').count():
+        expect(page.get_by_role('heading', name='Live model evaluation')).to_be_visible()
+        page.locator('[data-eval="offline"]').click()
+        expect(page.get_by_role('heading', name='Offline baseline')).to_be_visible()
+        page.locator('[data-eval="live"]').click()
+        expect(page.get_by_role('heading', name='Live model evaluation')).to_be_visible()
     page.get_by_text('Precision and recall', exact=True).first.click()
     expect(page.get_by_text('Hot · Precision', exact=False).first).to_be_visible()
     snapshot('evaluation')

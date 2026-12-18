@@ -57,6 +57,7 @@ The optional browser check uses Microsoft Edge and its own Uvicorn process with 
 
 Both variants ingest the same [32 ordered synthetic cases](evaluation/dataset.json) with independent SQLite databases. The harness disables live delivery and Calendar. The live runner also invokes each prompt in isolation on synthetic events the CRM skips through safety or replay gates. The report distinguishes end-to-end latency and cost from the additional prompt calls.
 
+- [Live Gemini report](evaluation/LIVE_REPORT.md) and [structured results](evaluation/live_results.json)
 - [Offline report](evaluation/REPORT.md) and [offline JSON](evaluation/results.json)
 - [Label review and measurement notes](evaluation/NOTES.md)
 

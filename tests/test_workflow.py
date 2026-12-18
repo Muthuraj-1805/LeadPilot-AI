@@ -14,6 +14,16 @@ class WorkflowTests(unittest.TestCase):
     def event(self,msg=HOT,event='1',email='a@example.test',source='website'):
         p={'submission_id':event,'message':msg,'name':'Demo','email':email} if source=='website' else {'event_id':event,'sender':{'email':email,'name':'Demo'},'message':{'text':msg}}
         return normalize(source,p)
+    def test_short_timeline_survives_model_normalization(self):
+        for timeline in ('3 days', 'within 3 days', 'in 3 days'):
+            with self.subTest(timeline=timeline):
+                label, points, _ = score(Qualification(need='software', budget='80000',
+                                                       timeline=timeline, intent='business'))
+                self.assertEqual((label, points), ('Hot', 85))
+        label, points, _ = score(Qualification(need='software', budget='80000',
+                                               timeline='13 days', intent='business'))
+        self.assertEqual((label, points), ('Warm', 70))
+
     def test_hot(self):
         r=self.crm.ingest(self.event());self.assertEqual((r['score'],r['route'],r['status']),('Hot','hot_booking','Follow-up Sent'));self.assertEqual(r['outbox'][0]['state'],'simulated')
     def test_cross_source_and_replay(self):

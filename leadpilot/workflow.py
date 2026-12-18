@@ -70,7 +70,7 @@ def redact_message(message):
 
 
 def score(q):
-    signals={'defined need':35 if q.need and q.intent=='business' else 0,'budget mentioned':25 if q.budget else 0,'urgent timeline':25 if q.timeline and re.search(r'asap|urgent|today|tomorrow|this week|within [1-7] days',q.timeline,re.I) else 10 if q.timeline else 0,'decision maker':15 if q.decision_maker else 0}
+    signals={'defined need':35 if q.need and q.intent=='business' else 0,'budget mentioned':25 if q.budget else 0,'urgent timeline':25 if q.timeline and re.search(r'asap|urgent|today|tomorrow|this week|\b[1-7] days?\b',q.timeline,re.I) else 10 if q.timeline else 0,'decision maker':15 if q.decision_maker else 0}
     total=sum(signals.values()) if q.intent=='business' else 0
     if q.intent!='business': signals={k:0 for k in signals}
     label='Hot' if total>=75 else 'Warm' if total>=35 else 'Cold'

@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "Contact": {
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "email": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Email"
+        },
+        "phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone"
+        },
+        "handle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handle"
+        }
+      },
+      "title": "Contact",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "event_id": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "instagram",
+        "website"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "contact": {
+      "$ref": "#/$defs/Contact"
+    },
+    "message": {
+      "maxLength": 6000,
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "source",
+    "contact",
+    "message"
+  ],
+  "title": "Event",
+  "type": "object"
+}

@@ -13,11 +13,9 @@ Python 3.11 or later. The FastAPI process serves both the API and the static fro
 ```powershell
 py -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-Copy-Item .env.example .env
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
 .venv\Scripts\python -m uvicorn leadpilot.api:app --host 127.0.0.1 --port 8000
 ```
-
-Run the copy command only for your first setup. Keep an existing `.env` if it contains your credentials.
 
 **macOS and Linux**
 
@@ -68,6 +66,7 @@ Incoming events normalize into one schema. The CRM resolves identities and repla
 
 - [Architecture](docs/ARCHITECTURE.md), [API](docs/API.md), [scoring rubric](docs/SCORING.md), and [versioned prompts and schemas](prompts/README.md)
 - [Mini PRD](docs/PRD.md), [reflection](docs/REFLECTION.md), and [30-minute interview guide](docs/INTERVIEW.md)
+- [3:22 browser walkthrough](docs/LeadPilot-browser-demo.mp4)
 - [Demo script](docs/DEMO.md), [qualification screenshot](docs/screenshots/qualification.png), [evaluation screenshot](docs/screenshots/evaluation.png), and [mobile screenshot](docs/screenshots/mobile.png)
 
 ## Scope and production limitations

@@ -12,3 +12,5 @@ The walkthrough takes about three minutes. Use synthetic samples and display the
 | 2:55–3:20 | Open the failure queue and trace a simulated exhausted delivery back to its lead. |
 
 The automated walkthrough uses actual browser actions on a fresh local CRM. Deliveries and consultation requests are simulated. The failure queue's demo entry comes from an injected timeout. The capture has no microphone track.
+
+[Download the 3:22 browser recording](LeadPilot-browser-demo.mp4).

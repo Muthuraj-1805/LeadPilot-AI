@@ -1,0 +1,1315 @@
+{
+  "mode": "offline",
+  "note": "Offline rule variants are a fallback baseline, not measured LLM prompt performance.",
+  "dataset_size": 32,
+  "runs": [
+    {
+      "variant": "v1",
+      "accuracy": 0.875,
+      "confusion": {
+        "Hot": {
+          "Hot": 7,
+          "Warm": 0,
+          "Cold": 2
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 7,
+          "Cold": 2
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 0,
+          "Cold": 14
+        }
+      },
+      "per_class": {
+        "Hot": {
+          "precision": 1.0,
+          "recall": 0.7777777777777778
+        },
+        "Warm": {
+          "precision": 1.0,
+          "recall": 0.7777777777777778
+        },
+        "Cold": {
+          "precision": 0.7777777777777778,
+          "recall": 1.0
+        }
+      },
+      "hot_recall": 0.7777777777777778,
+      "routing_accuracy": 0.875,
+      "field_accuracy": 0.921875,
+      "duplicate_accuracy": 1.0,
+      "duplicate_case_accuracy": 1.0,
+      "mean_ms": 1.049844437501335,
+      "p95_ms": 1.2301379999826167,
+      "mean_cost_usd": 0.0,
+      "unique_leads": 29,
+      "cases": [
+        {
+          "id": "C01",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": "budget ₹100000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 3.640178000011929,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C02",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 500000",
+              "actual": "budget 500000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.0382279999703314,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C03",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget $8000",
+              "actual": "budget $8000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.3088670000342972,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C04",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 200000",
+              "actual": "budget 200000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.1635870000077375,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C05",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 80000",
+              "actual": "budget 80000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.1292249999996784,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C06",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.0067110000022694,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C07",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9772059999590965,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C08",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 25000",
+              "actual": "budget 25000."
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.0009320000108346,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C09",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9056580000219583,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C10",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.0987599999907616,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C11",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9409109999864995,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C12",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.0030749999714317,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C13",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.1307479999800307,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C14",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8481810000375845,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C15",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9526389999905405,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C16",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9607009999967886,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C17",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.0555250000265914,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C18",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8550310000146055,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C19",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8362629999965066,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C20",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9570249999910629,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C21",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": "budget ₹100000,"
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": false,
+          "ms": 0.8214000000066335,
+          "cost_usd": 0.0,
+          "provider": "not_called"
+        },
+        {
+          "id": "C22",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": "budget ₹100000,"
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": true,
+          "ms": 0.36965900000041074,
+          "cost_usd": 0.0,
+          "provider": "not_called"
+        },
+        {
+          "id": "C23",
+          "category": "duplicate",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 50000",
+              "actual": "budget 50000,"
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": false,
+          "ms": 1.1547340000106487,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C24",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.959359000034965,
+          "cost_usd": 0.0,
+          "provider": "guardrail"
+        },
+        {
+          "id": "C25",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.7214190000013332,
+          "cost_usd": 0.0,
+          "provider": "guardrail"
+        },
+        {
+          "id": "C26",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8293430000207991,
+          "cost_usd": 0.0,
+          "provider": "guardrail"
+        },
+        {
+          "id": "C27",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.6187949999798548,
+          "cost_usd": 0.0,
+          "provider": "not_called"
+        },
+        {
+          "id": "C28",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Cold",
+          "expected_route": "hot_booking",
+          "route": "human_review",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": null
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.1030759999925976,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C29",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_route": "warm_followup",
+          "route": "human_review",
+          "field_correct": 4,
+          "field_total": 6,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": null
+            },
+            "budget": {
+              "expected": "budget 30000",
+              "actual": "budget 30000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.2301379999826167,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C30",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Cold",
+          "expected_route": "hot_booking",
+          "route": "human_review",
+          "field_correct": 4,
+          "field_total": 6,
+          "field_mismatches": {
+            "need": {
+              "expected": "AI automation",
+              "actual": null
+            },
+            "budget": {
+              "expected": "budget 50000",
+              "actual": "budget 50000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9834159999968506,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C31",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_route": "clarify",
+          "route": "human_review",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "need": {
+              "expected": "website",
+              "actual": null
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.1657510000304683,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C32",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.828480999985004,
+          "cost_usd": 0.0,
+          "provider": "guardrail"
+        }
+      ]
+    },
+    {
+      "variant": "v2",
+      "accuracy": 1.0,
+      "confusion": {
+        "Hot": {
+          "Hot": 9,
+          "Warm": 0,
+          "Cold": 0
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 9,
+          "Cold": 0
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 0,
+          "Cold": 14
+        }
+      },
+      "per_class": {
+        "Hot": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Warm": {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "Cold": {
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "hot_recall": 1.0,
+      "routing_accuracy": 1.0,
+      "field_accuracy": 0.9427083333333334,
+      "duplicate_accuracy": 1.0,
+      "duplicate_case_accuracy": 1.0,
+      "mean_ms": 1.0769150312501807,
+      "p95_ms": 1.3746559999958663,
+      "mean_cost_usd": 0.0,
+      "unique_leads": 29,
+      "cases": [
+        {
+          "id": "C01",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": "budget ₹100000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.3746559999958663,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C02",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 500000",
+              "actual": "budget 500000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.2164070000153515,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C03",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget $8000",
+              "actual": "budget $8000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.0937829999875248,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C04",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 200000",
+              "actual": "budget 200000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9067690000392759,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C05",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 80000",
+              "actual": "budget 80000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8755030000315855,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C06",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8524980000288451,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C07",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.2265530000377112,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C08",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 25000",
+              "actual": "budget 25000."
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9222929999737062,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C09",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8915969999634399,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C10",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 5.250930999977754,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C11",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9006500000054984,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C12",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.0769360000040251,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C13",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.7535679999932654,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C14",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9153920000244398,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C15",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.0384880000060548,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C16",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.7469980000109899,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C17",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9471900000335154,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C18",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8731489999718178,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C19",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.6734379999784323,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C20",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9215119999907984,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C21",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": "budget ₹100000,"
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": false,
+          "ms": 0.7032129999515746,
+          "cost_usd": 0.0,
+          "provider": "not_called"
+        },
+        {
+          "id": "C22",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget ₹100000",
+              "actual": "budget ₹100000,"
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": true,
+          "ms": 0.5406559999983074,
+          "cost_usd": 0.0,
+          "provider": "not_called"
+        },
+        {
+          "id": "C23",
+          "category": "duplicate",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 50000",
+              "actual": "budget 50000,"
+            }
+          },
+          "duplicate_expected": true,
+          "duplicate_actual": true,
+          "duplicate_event": false,
+          "ms": 1.402157999962128,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C24",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8515869999996539,
+          "cost_usd": 0.0,
+          "provider": "guardrail"
+        },
+        {
+          "id": "C25",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8525669999812635,
+          "cost_usd": 0.0,
+          "provider": "guardrail"
+        },
+        {
+          "id": "C26",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.7001070000001164,
+          "cost_usd": 0.0,
+          "provider": "guardrail"
+        },
+        {
+          "id": "C27",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.5800769999950717,
+          "cost_usd": 0.0,
+          "provider": "not_called"
+        },
+        {
+          "id": "C28",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.2943650000352136,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C29",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 30000",
+              "actual": "budget 30000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.1073029999693063,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C30",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "hot_booking",
+          "route": "hot_booking",
+          "field_correct": 5,
+          "field_total": 6,
+          "field_mismatches": {
+            "budget": {
+              "expected": "budget 50000",
+              "actual": "budget 50000,"
+            }
+          },
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.9405609999930675,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C31",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "clarify",
+          "route": "clarify",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 1.201985000022887,
+          "cost_usd": 0.0,
+          "provider": "offline-rules"
+        },
+        {
+          "id": "C32",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "field_correct": 6,
+          "field_total": 6,
+          "field_mismatches": {},
+          "duplicate_expected": false,
+          "duplicate_actual": false,
+          "duplicate_event": false,
+          "ms": 0.8283910000272954,
+          "cost_usd": 0.0,
+          "provider": "guardrail"
+        }
+      ]
+    }
+  ]
+}

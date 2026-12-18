@@ -88,7 +88,7 @@ class CRM:
                     if a:matches.add(a[0])
             l=sorted(matches)[0] if matches else uuid.uuid4().hex; dup=bool(matches)
             if not dup:
-                c.execute('INSERT INTO leads VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(l,e.source,dump(contact),dump({}),'Cold',0,'Not scored',0,'New','AI',now(),now(),'pending',0))
+                c.execute('INSERT INTO leads VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(l,e.source,dump(contact),dump({}),'Cold',0,'Not scored',0,'New','AI',now(),now(),'pending',0))
             row=c.execute('SELECT * FROM leads WHERE id=?',(l,)).fetchone()
             combined=parse(row['contact'])|contact
             c.execute('UPDATE leads SET contact=?,updated_at=? WHERE id=?',(dump(combined),now(),l))
@@ -101,6 +101,10 @@ class CRM:
                 self.audit(c,l,'decision',{'route':'opt_out','reason':'Consent revoked'});return {'id':l,'duplicate_event':False,'duplicate_identity':dup}
             if row['status'] in ('Booked','Closed'):
                 self.audit(c,l,'decision',{'route':row['route'],'reason':'Existing terminal record retained'});return {'id':l,'duplicate_event':False,'duplicate_identity':dup}
+            same=c.execute("SELECT details FROM activity WHERE lead_id=? AND kind='input' ORDER BY id DESC LIMIT 1 OFFSET 1",(l,)).fetchone()
+            if dup and same and parse(same[0]).get('message')==mask(message):
+                self.audit(c,l,'decision',{'route':row['route'],'reason':'Identical cross-channel enquiry; no extra outreach'})
+                return {'id':l,'duplicate_event':False,'duplicate_identity':True}
             self.transition(c,l,'Qualifying')
             risky=bool(re.search(SENSITIVE,message,re.I)); injection=bool(re.search(INJECT,message,re.I))
             metrics={}; failure=False
@@ -128,8 +132,8 @@ class CRM:
             elif label=='Hot':route='hot_booking';status='Follow-up Sent';owner='AI';self.action(c,l,key,'booking_invite','Thanks for your interest! Would you like a consultation on Google Meet? Reply with your preferred date, time and time zone. A slot is not confirmed yet.')
             elif label=='Warm' and missing and row['route']!='clarify':
                 route='clarify';status='Follow-up Sent';owner='AI'; questions={'need':'What service do you need?','budget':'What budget range are you considering?','timeline':'When would you like to start?'}
-                self.action(c,l,key,'clarification','Thanks for your interest in '+(q.need or 'our services')+'! '+' '.join(questions[k] for k in missing[:2]))
-            elif label=='Warm':route='warm_followup';status='Follow-up Sent';owner='AI';self.action(c,l,key,'followup','Thanks for your interest in our technology services. We can discuss your requirements when you are ready. Would you like to share more project details?')
+                self.action(c,l,key,'clarification','Thanks for your interest in '+(q.need if q.need in ('website','mobile app','AI automation','cloud','software') else 'our services')+'! '+' '.join(questions[k] for k in missing[:2]))
+            elif label=='Warm':route='warm_followup';status='Follow-up Sent';owner='AI';self.action(c,l,key,'followup','Thanks for your interest in our '+(q.need if q.need in ('website','mobile app','AI automation','cloud','software') else 'technology')+' services. We can discuss your requirements when you are ready. Would you like to share more project details?')
             else:route='park';status='Parked';owner='AI'
             if status=='Follow-up Sent' and row['messages']>=3:route='human_review';status='Handed Over';owner='Sales'
             c.execute('UPDATE leads SET qualification=?,score=?,points=?,reason=?,confidence=?,route=?,owner=?,updated_at=? WHERE id=?',(dump(q.model_dump()),label,points,reason,q.confidence,route,owner,now(),l))
@@ -205,5 +209,19 @@ class CRM:
             if close:self.transition(c,l,'Closed')
             self.audit(c,l,'human_feedback',{'owner':owner,'outcome':'closed' if close else 'accepted'})
         return self.get(l)
+    def expire(self, hours=48):
+        """Conservatively park unanswered warm leads after the documented SLA."""
+        cutoff=(datetime.now(timezone.utc)-timedelta(hours=hours)).isoformat()
+        expired=[]
+        with self.db() as c:
+            c.execute('BEGIN IMMEDIATE')
+            rows=c.execute("SELECT id FROM leads WHERE route='clarify' AND status='Follow-up Sent' AND updated_at<=?",(cutoff,)).fetchall()
+            for r in rows:
+                l=r['id']
+                self.transition(c,l,'Handed Over')
+                c.execute("UPDATE leads SET confidence=MIN(confidence,0.6),route='human_review',owner='Sales',reason=reason||'; no clarification reply within SLA' WHERE id=?",(l,))
+                self.audit(c,l,'decision',{'route':'human_review','reason':'Clarification expired; retain conservative score'})
+                expired.append(l)
+        return expired
     def errors(self):
         with self.db() as c:return [dict(r) for r in c.execute('SELECT * FROM errors ORDER BY id DESC')]

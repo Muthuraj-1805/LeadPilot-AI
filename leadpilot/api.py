@@ -42,3 +42,6 @@ def evaluation():
     import json
     p=ROOT/'evaluation/results.json'
     return json.loads(p.read_text()) if p.exists() else {'message':'Run evaluation first'}
+
+@app.post('/api/maintenance/expire')
+def expire():return {'expired':crm.expire()}

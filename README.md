@@ -51,3 +51,6 @@ POST to /api/webhook/website. Instagram: POST /api/webhook/instagram with `{"eve
 
 ## AI disclosure
 ChatGPT was used to generate and revise source, synthetic examples, tests, UI, documentation and demo material; tests and evaluation were actually executed. The candidate must personally review the architecture, test it, run the live LLM evaluation and be ready to justify decisions. No fabricated measured LLM results, production credentials, customer data, or personal authorship claims.
+
+## Demo
+The companion LeadPilot_AI_Demo.mp4 is a captioned walkthrough of actual API outputs, not a live browser recording. Reproduce the trace: `python -m evaluation.demo_trace`. The browser executable was missing in the build environment; API and workflow tests passed, and JavaScript syntax was checked, but interactive rendering was not verified here.

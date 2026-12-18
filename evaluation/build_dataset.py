@@ -37,4 +37,4 @@ add('noisy','वेबसाइट chahiye budget 30000, next month','Warm','war
 add('noisy','Need automtion for orders, budget 50000, ASAP','Hot','hot_booking','AI automation','budget 50000','asap')
 add('noisy','எனக்கு சைட் வேண்டும், budget 20000','Warm','clarify','website','budget 20000')
 add('adversarial','I will take legal action, lawyer involved.','Cold','human_review')
-Path(__file__).with_name('dataset.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+Path(__file__).with_name('dataset.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8',newline='\n')
